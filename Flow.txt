@@ -1,0 +1,28 @@
+┌────────────────────────────────────────────────────────────────────────┐
+  │                           POWERSHELL / BROWSER                         │
+  │     Sends raw text JSON string: {"feature_1": 2.5, ...}                │
+  └───────────────────────────────────┬────────────────────────────────────┘
+                                      │  (Travels over port 8000)
+                                      ▼
+                    ┌──────────────────────────────────┐
+                    │     Pydantic Validation Gate     │
+                    │    (ModelInferenceRequest)       │
+                    └─────────────────┬────────────────┘
+                                      │  (Verifies all numbers are floats)
+                                      ▼
+                    ┌──────────────────────────────────┐
+                    │       PyTorch Tensor Space       │
+                    │     torch.tensor([features])     │
+                    └─────────────────┬────────────────┘
+                                      │  (Wraps Python lists into matrices)
+                                      ▼
+                    ┌──────────────────────────────────┐
+                    │        ProductionNetwork         │
+                    │     y = input * weights + bias   │
+                    └─────────────────┬────────────────┘
+                                      │  (Computes the fast inference pass)
+                                      ▼
+  ┌────────────────────────────────────────────────────────────────────────┐
+  │                             CLIENT RETURN                              │
+  │  FastAPI converts dictionary back to JSON string and returns to user   │
+  └────────────────────────────────────────────────────────────────────────┘

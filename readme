@@ -1,0 +1,104 @@
+================================================================================
+ ML INFERENCE API (PYTORCH + FASTAPI)
+================================================================================
+
+A lightweight, production-grade machine learning model serving API built using 
+PyTorch and FastAPI. This project demonstrates how to package, initialize, 
+and deploy a trained neural network model as an isolated REST API with robust 
+input validation and real-time inference capabilities.
+
+---
+
+📌 FEATURES
+--------------------------------------------------------------------------------
+⚡ High-Performance Architecture: Powered by FastAPI and Uvicorn ASGI server.
+🧠 PyTorch-Based Neural Network: Clean model loading using a state_dict checkpoint.
+✅ Strict Input Validation: Pydantic schemas enforce type safety at the gate.
+🚀 Low-Latency Inference: Uses torch.no_grad() optimization for fast predictions.
+🩺 Production Monitoring: Integrated health check endpoint for uptime tracking.
+🐳 Dockerized Deployment: Reproducible and environment-agnostic setup.
+
+---
+
+📂 PROJECT STRUCTURE
+--------------------------------------------------------------------------------
+.
+├── app.py                  # FastAPI app (API endpoints & server routing)
+├── Flow.txt                # Work Flow of the system
+├── pytorch_checkpoint.pth   # Serialized deep learning model weights
+├── Dockerfile               # Automated recipe blueprint for containerization
+└── README.txt               # Documentation file (This file)
+
+---
+
+🧠 MODEL OVERVIEW
+--------------------------------------------------------------------------------
+The underlying inference model is a Feedforward Neural Network that:
+  - Consumes exactly 3 continuous input features (x1, x2, x3).
+  - Processes features through a hidden linear layer structure.
+  - Outputs a single continuous prediction score representing the final probability.
+
+---
+
+⚙️ HOW IT WORKS (THE INFERENCE LIFECYCLE)
+--------------------------------------------------------------------------------
+1. Client hits the API endpoint via a JSON network request payload.
+2. Pydantic maps and validates data types before handing it over to Python.
+3. The server converts raw input structures into a structured PyTorch tensor.
+4. The model executes forward propagation wrapped inside a `torch.no_grad()` block.
+5. The raw numerical tensor result is unpacked and safely returned as JSON text.
+
+---
+
+🐳 DOCKER DEPLOYMENT INSTRUCTIONS (RECOMMENDED)
+--------------------------------------------------------------------------------
+To build and run the entire microservice completely isolated inside a 
+Docker container without configuring manual Python environments:
+
+1. Build the production Docker Image blueprint:
+   $ docker build -t ml_inference_service .
+
+2. Spin up the live running Docker Container:
+   $ docker run -d -p 8000:8000 --name ml_api_container ml_inference_service
+
+---
+
+🧪 ENDPOINT VERIFICATION (TESTING MANIFEST)
+--------------------------------------------------------------------------------
+
+❤️ 1. HEALTH CHECK ENDPOINT
+---------------------------
+Verify if the application is online and ready to accept traffic.
+
+Request Protocol:
+  GET http://127.0.0.1:8000/
+
+Testing via cURL:
+  $ curl http://127.0.0.1:8000/
+
+Expected JSON Response:
+  {
+    "status": "ONLINE"
+  }
+
+
+🔮 2. REAL-TIME PREDICTION ENDPOINT
+-----------------------------------
+Submit analytical features to retrieve an immediate model inference score.
+
+Request Protocol:
+  POST http://127.0.0.1:8000/predict
+
+Testing via cURL:
+  $ curl -X POST http://127.0.0.1:8000/predict \
+         -H "Content-Type: application/json" \
+         -H "accept: application/json" \
+         -d "{\"x1\": 2.0, \"x2\": 5.0, \"x3\": 1.5}"
+
+Expected JSON Response:
+  {
+    "prediction": 0.87
+  }
+
+---
+================================================================================
