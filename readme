@@ -1,6 +1,7 @@
 ================================================================================
  ML INFERENCE API (PYTORCH + FASTAPI)
 ================================================================================
+# Made this project as a method of studying 
 
 A lightweight, production-grade machine learning model serving API built using 
 PyTorch and FastAPI. This project demonstrates how to package, initialize, 
